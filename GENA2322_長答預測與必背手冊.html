@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GENA 2322 丙部長答預測與宋明清必背手冊</title>
+<style>
+  :root {
+    --bg: #F7F4EE;
+    --surface: #FDFBF7;
+    --raised: #EFE9DF;
+    --hover: #E7DFD2;
+    --border: rgba(31, 27, 22, 0.09);
+    --border-strong: rgba(31, 27, 22, 0.16);
+    --text: #1F1B16;
+    --text-2: #5E554A;
+    --text-3: #7B7266;
+    --accent: #9E2B20;
+    --accent-hover: #832219;
+    --accent-soft: rgba(158, 43, 32, 0.08);
+    --pos: #1E6B47;
+    --pos-soft: rgba(30, 107, 71, 0.09);
+    --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #161513;
+    --surface: #1C1A18;
+    --raised: #262421;
+    --hover: #302D29;
+    --border: rgba(239, 233, 222, 0.08);
+    --border-strong: rgba(239, 233, 222, 0.16);
+    --text: #EFE9DE;
+    --text-2: #AAA398;
+    --text-3: #8A847A;
+    --accent: #D6584A;
+    --accent-hover: #E26B5E;
+    --accent-soft: rgba(214, 88, 74, 0.14);
+    --pos: #4CC38A;
+    --pos-soft: rgba(76, 195, 138, 0.12);
+    --shadow-sm: none;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* Shell */
+  .app { display: flex; min-height: 100vh; }
+  .app.sidebar-collapsed .sidebar { display: none; }
+
+  .sidebar {
+    width: 256px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 30;
+    transition: transform 240ms var(--ease);
+  }
+
+  .brand { padding: 20px 16px 16px; border-bottom: 1px solid var(--border); }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .seal {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--accent); color: var(--accent);
+    font-family: var(--font-serif); font-size: 15px; font-weight: 500;
+    display: grid; place-items: center; border-radius: 6px; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .brand-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+  .nav { padding: 16px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .nav-group { font-size: 12px; color: var(--text-3); padding: 16px 12px 4px; }
+  .nav-group:first-child { padding-top: 0; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    height: 36px; padding: 0 12px; border-radius: 8px;
+    cursor: pointer; font-size: 14px; color: var(--text-2);
+    border: 1px solid transparent; background: transparent; width: 100%; text-align: left;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+  .nav-item .icon { color: var(--text-3); }
+  .nav-item:hover { background: var(--raised); color: var(--text); }
+  .nav-item.active { background: var(--raised); color: var(--text); border-color: var(--border-strong); font-weight: 500; }
+  .nav-item.active .icon { color: var(--accent); }
+  .nav-count { margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--text-3); }
+  .nav-item.active .nav-count { color: var(--accent); }
+
+  .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3); }
+  .progress-track { height: 4px; background: var(--raised); border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: var(--accent); transform-origin: left; transition: transform 280ms var(--ease); }
+
+  /* Main & Topbar */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 56px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    padding: 0 28px; display: flex; align-items: center; gap: 12px;
+  }
+  .icon-btn {
+    display: inline-flex; height: 36px; width: 36px; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+    border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+  .icon-btn:hover { background: var(--raised); color: var(--text); border-color: var(--border-strong); }
+
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 36px; padding: 0 14px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-family: inherit; text-decoration: none;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+  }
+  .btn:hover { background: var(--raised); border-color: var(--border-strong); }
+  .btn:active { transform: scale(0.98); }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-primary:hover { opacity: 0.9; background: var(--text); border-color: var(--text); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+  /* Content */
+  .content { padding: 28px 32px 64px; max-width: 1120px; width: 100%; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; animation: rise 240ms var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .page-head { margin-bottom: 24px; }
+  .page-head h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.25; margin-bottom: 8px; }
+  .page-head p { color: var(--text-2); font-size: 14px; max-width: 72ch; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-title { font-size: 15px; font-weight: 500; }
+  .meta { font-size: 12px; color: var(--text-3); }
+
+  /* Cloze Redaction Mode */
+  .prose b {
+    font-weight: 500; color: var(--text);
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 1px;
+  }
+  body.cloze-on .prose b {
+    background: var(--text); color: transparent; border-bottom-color: transparent;
+    border-radius: 4px; padding: 0 4px; cursor: pointer; user-select: none;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  body.cloze-on .prose b.revealed { background: var(--accent-soft); color: var(--accent); }
+
+  /* Evolution Table */
+  .evo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .evo-table th, .evo-table td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; }
+  .evo-table th { background: var(--raised); font-weight: 500; font-size: 13px; }
+  .evo-table td:first-child { font-family: var(--font-mono); white-space: nowrap; color: var(--accent); font-weight: 500; background: var(--bg); }
+  .pill-meta { display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: 4px; }
+
+  /* Prediction Cards */
+  .pred-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pred-tab {
+    height: 36px; padding: 0 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    font-size: 13px; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .pred-tab:hover { background: var(--raised); color: var(--text); }
+  .pred-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
+  .seal-sm {
+    font-family: var(--font-serif); font-size: 11px; padding: 1px 5px; border-radius: 4px;
+    border: 1px solid var(--border-strong); color: var(--text-2);
+  }
+  .pred-tab.active .seal-sm { border-color: rgba(255,255,255,0.35); color: var(--bg); }
+  .seal-sm.high { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .pred-tab.active .seal-sm.high { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .prompt-box {
+    font-family: var(--font-serif); font-size: 17px; font-weight: 500; line-height: 1.65;
+    padding: 16px 20px; background: var(--bg); border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0; margin: 14px 0;
+  }
+  .thesis-strip {
+    padding: 12px 16px; border-radius: 8px; background: var(--raised);
+    font-size: 13.5px; color: var(--text-2); margin-bottom: 18px;
+  }
+
+  .para-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 12px; background: var(--bg); overflow: hidden;
+  }
+  .para-head {
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    cursor: pointer; border-bottom: 1px solid var(--border);
+    transition: background-color 140ms var(--ease);
+  }
+  .para-head:hover { background: var(--raised); }
+  .para-title { font-size: 14px; font-weight: 500; color: var(--accent); }
+  .para-cue { font-size: 12px; color: var(--text-3); }
+  .para-body { padding: 14px 18px; }
+  .para-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+  .kw-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kw-chip {
+    font-size: 12.5px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+  }
+
+  /* Memory Checklist Rows */
+  .mem-group { margin-bottom: 20px; }
+  .mem-group-title { font-family: var(--font-serif); font-size: 17px; font-weight: 500; margin-bottom: 12px; }
+  .mem-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); margin-bottom: 8px;
+    transition: border-color 140ms var(--ease);
+  }
+  .mem-row.done { border-color: var(--pos); }
+  .mem-check { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--pos); cursor: pointer; flex-shrink: 0; }
+  .mem-key { font-size: 14px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+  .mem-val { font-size: 13.5px; color: var(--text-2); }
+
+  /* Quotes */
+  .quote-card {
+    padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); margin-bottom: 12px;
+  }
+  .quote-text { font-family: var(--font-serif); font-size: 16px; line-height: 1.65; margin: 8px 0; border-left: 2px solid var(--accent); padding-left: 14px; }
+
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 25; }
+  .overlay.open { display: block; }
+
+  @media (max-width: 960px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .app.sidebar-collapsed .sidebar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .content { padding: 20px 16px 48px; }
+    .topbar { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="toggleMobileSidebar(false)"></div>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="seal">策</div>
+        <div>
+          <div class="brand-title">GENA 2322 長答與必背手冊</div>
+          <div class="brand-sub">2026–27 預測題 · 宋明清精華</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">考情與預測</div>
+      <button class="nav-item active" data-view="predictions">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>2026–27 預測長答</span>
+        <span class="nav-count">6</span>
+      </button>
+      <button class="nav-item" data-view="evolution">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+        <span>三年考題規律</span>
+      </button>
+
+      <div class="nav-group">高頻必背精華</div>
+      <button class="nav-item" data-view="song">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>宋代必背精華</span>
+        <span class="nav-count" id="cnt-song">0/11</span>
+      </button>
+      <button class="nav-item" data-view="mingqing">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>明清必背精華</span>
+        <span class="nav-count" id="cnt-mq">0/13</span>
+      </button>
+      <button class="nav-item" data-view="quotes">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>原典加分金句</span>
+        <span class="nav-count">9</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div style="display:flex;justify-content:space-between;">
+        <span>必背條目完成度</span>
+        <span class="num" id="mem-pct" style="color:var(--text);">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="mem-bar" style="transform:scaleX(0)"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <a href="./index.html" style="color:var(--accent);text-decoration:none;">返回主溫習站</a>
+        <button style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:12px;" onclick="resetProgress()">重設</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sb-toggle" onclick="handleSidebarToggle()" title="收起或展開側邊欄 (快捷鍵 [)" aria-label="收起或展開側邊欄">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
+      <div style="font-size:13.5px;font-weight:500;color:var(--text-2);">丙部 40% 考前衝刺專用</div>
+      <div class="topbar-right">
+        <button class="btn btn-sm" id="cloze-btn" onclick="toggleCloze()">開啟重點遮罩</button>
+        <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">深色</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. PREDICTIONS -->
+      <section class="view active" id="view-predictions">
+        <div class="page-head">
+          <h2>2026–27 丙部長答題可行預測與滿分框架</h2>
+          <p>按 2023–2026 三年出題軌跡整理六條最具可行性的預測題。上方可開啟「重點遮罩」主動回憶，或點擊「只留段落骨架」檢驗自己能否獨立講出完整論點。</p>
+        </div>
+        <div class="pred-selector" id="pred-tabs"></div>
+        <div id="pred-detail"></div>
+      </section>
+
+      <!-- 2. EVOLUTION -->
+      <section class="view" id="view-evolution">
+        <div class="page-head">
+          <h2>2023–2026 三年長答題演變規律</h2>
+          <p>呂永昇博士三年皆維持「雙主線滾雪球式延伸」：丙部（一）鎖死宋初儒佛與明清宗族，丙部（二）鎖死明清族類與清末民初思潮。由於考試為二選一，熟背兩條主線即可鎖定 40% 高分。</p>
+        </div>
+        <div class="card" style="overflow-x:auto;margin-bottom:20px;">
+          <table class="evo-table">
+            <thead>
+              <tr>
+                <th style="width:96px;">年度</th>
+                <th>丙部（一）· 思想・宗教・社會線</th>
+                <th>丙部（二）· 國家體制・族類・近代思潮線</th>
+              </tr>
+            </thead>
+            <tbody id="evo-tbody"></tbody>
+          </table>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:8px;">最穩陣鐵膽（必背）</div>
+            <p style="font-size:13.5px;color:var(--text-2);">將「預一（宋儒佛＋嘉靖大禮議＋家禮差異）」與「預二（明清族類＋天演論／革命軍＋五族共和）」背至滾瓜爛熟，覆蓋過去三年 100% 題型。</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:8px;">高機率延伸防線</div>
+            <p style="font-size:13.5px;color:var(--text-2);">留意老師可能向前加一截「唐代佛教護法與會昌滅佛（預三）」，或向後加一截「辛亥廣州與從臣民到國民（預四）」。</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:8px;">黑馬保險底線</div>
+            <p style="font-size:13.5px;color:var(--text-2);">花 15 分鐘記熟「預五（明里甲、清火耗陋規、清末公司法）」的框架，萬一今年抽換其中一條題仍能從容應戰。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SONG MEMORY -->
+      <section class="view" id="view-song">
+        <div class="page-head">
+          <h2>宋代高頻必背精華包</h2>
+          <p>專攻丙部主線 A 必考骨幹（晚唐宋初崇佛實證、宋儒改革四步曲、文官政治與積貧積弱反思）。背熟一項即可打勾記錄，配合頂部「開啟重點遮罩」作閉卷檢驗。</p>
+        </div>
+        <div id="song-list"></div>
+      </section>
+
+      <!-- 4. MING-QING MEMORY -->
+      <section class="view" id="view-mingqing">
+        <div class="page-head">
+          <h2>明清高頻必背精華包</h2>
+          <p>涵蓋明初里甲與一條鞭法、嘉靖大禮議對比朱熹《家禮》、明清土司與改土歸流、清代一國多法與火耗陋規，以及清末社會達爾文主義與民初五族共和。</p>
+        </div>
+        <div id="mq-list"></div>
+      </section>
+
+      <!-- 5. QUOTES -->
+      <section class="view" id="view-quotes">
+        <div class="page-head">
+          <h2>考場原典加分金句庫</h2>
+          <p>寫長答題時每段準確引用一句課堂原典史料，最能體現對呂博士課堂內容的掌握。開啟「重點遮罩」可遮蓋出處與關鍵字默背。</p>
+        </div>
+        <div id="quotes-list"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const DATA = {"evolution": [{"year": "2023–24", "q1": "宋初儒佛之爭：儒生如何批判佛學、改革儒學、領導儒學復興", "q1Tag": "L05", "q2": "清末西方新思潮對「人種」理解與政治主張 ＋ 民初難題與「五族共和」", "q2Tag": "L12"}, {"year": "2024–25", "q1": "宋初儒佛之爭（批佛改儒）＋ 明代嘉靖大禮議後儒家宗族制度的發展和影響", "q1Tag": "L05 + L07", "q2": "明、清國家體制如何劃分人群、製造族類 ＋ 清末進化論兩派人種觀差異 ＋ 民初五族表述", "q2Tag": "L07/08 + L12"}, {"year": "2025–26", "q1": "宋初崇佛氣氛下儒生批佛改儒 ＋ 嘉靖大禮議促使宗族社會形成 ＋ 與朱熹《家禮》有何差異", "q1Tag": "L05 + L07 深化", "q2": "明王朝治理制度與管理人群（含西南邊陲）＋ 清朝轉變與製造族類 ＋ 清末進化論對改革與革命派影響", "q2Tag": "L07 + L08 + L12"}], "predictions": [{"id": "pred-1", "code": "預一", "prob": "極高機率 · 85%", "tier": "high", "track": "主線 A 核心延續（L05 + L07）", "title": "宋初儒佛之爭、理學改革 ＋ 明代嘉靖大禮議與宗族社會（對比朱熹《家禮》）", "prompt": "在晚唐至宋初一片崇佛的社會氣氛下，宋代儒生如何反省舊學、批判佛學並推動儒學復興？承接此一脈絡，明代嘉靖大禮議事件如何突破朱熹《家禮》的限制，促使明清宗族社會形成並維繫地方穩定？", "thesis": "呂博士核心觀點：宋代儒學復興並非單靠口頭排佛，而是一場「借鑑佛門組織與解經革命」的思想與生活重構；明代嘉靖大禮議則意外打開了庶民追祭始祖與興建獨立大祠堂的禮制缺口，使宗族填補了明清「皇權不下縣」的行政真空。", "structure": [{"part": "第一段 · 引言與晚唐宋初崇佛格局（背景必寫）", "cue": "地位排序、韓愈三請大顛、羅隱詩、宋初度僧修經", "points": ["點明唐宋社會格局：佛教已紮根近六世紀，唐代地位為<b>太上老君 > 釋迦牟尼 > 孔子<\/b>，佛寺獲貴族土豪封地且免徭役，成為地方政經中心。", "必舉史實：① 激進排佛、上<b>〈諫迎佛骨表〉<\/b>的<b>韓愈<\/b>，貶潮州後為讓百姓交稅服役，也不得不務實<b>「三請大顛」<\/b>（寫三篇《與大顛師書》）；② 晚唐<b>羅隱《謁文宣王廟》<\/b>寫孔廟「九仞蕭牆堆瓦礫，三間茅殿走狐狸」；③ 宋初皇室崇佛：<b>宋太祖<\/b> 966 年派行勤等 157 僧赴西域，<b>宋太宗<\/b> 976 年度僧尼 17 萬、983 年敕編<b>《大正藏》<\/b>。"]}, {"part": "第二段 · 宋儒如何批判佛學與改革儒學（四大手段）", "cue": "批訓詁、借孟子建四書、道統與書院、淫祀論與家禮", "points": ["① <b>批判漢唐舊經學、借《孟子》解放義理<\/b>：宋儒反省單純攻擊佛教無效，直指漢唐繁瑣的<b>章句訓詁<\/b>經學才令儒學僵化。他們效法孟子「辟異端、專言仁義」，以<b>「盡信書不如無書」<\/b>、<b>「以意逆志」<\/b>擺脫舊注束縛；歐陽修、王安石、二程、朱熹大力升格孟子（<b>宋神宗<\/b>納入科舉），南宋朱熹結集<b>《四書》<\/b>（論、孟、大、庸）取代《五經》。", "② <b>借鑑佛教「法統」建儒家「道統」<\/b>：仿照佛教《寶林傳》《傳燈錄》《佛祖統紀》的師徒傳承譜系，建構儒家<b>道統<\/b>，主張道德與學術權威高於政治體系（文官「理性型統治模式」）。", "③ <b>仿叢林講學廣建「書院」<\/b>：以書院（「傳道授業解惑」）作為理學家研習與傳播思想的基地。", "④ <b>劃清「淫祀」界線、重建世俗生活秩序<\/b>：南宋<b>陳淳《北溪字義》<\/b>指出祭祀須按名分，「不當祭而祭皆曰<b>淫祀<\/b>」，斥釋迦為「胡神」搞亂祀典；朱熹參考唐代佛門<b>《百丈清規》<\/b>制訂<b>《朱子家禮》<\/b>（配合北宋<b>范氏義莊<\/b>），以冠婚喪祭重掌日常生命周期。（可補反思：宋儒吸收禪宗心性與組織，某程度屬「新瓶舊酒」或邁向三教合一。）"]}, {"part": "第三段 · 明代嘉靖大禮議與《朱子家禮》的根本差異（必寫對比）", "cue": "嘉靖帝與張璁勝楊廷和、庶人祭於寢四代小宗 vs 追祭始祖家廟祠堂", "points": ["<b>朱熹《家禮》的原有局限<\/b>：① 空間上屬<b>「庶人祭於寢」<\/b>（只在居室正廳設神龕）；② 世系上僅奉祀<b>高祖以下四代神主<\/b>（推廣「小宗」之祭）；③ 明確將<b>始祖及先祖之祭排除在祠堂之外<\/b>，僅主張以「墓祭」行大宗之祭。", "<b>嘉靖大禮議（1522–1566）突破禮制<\/b>：明武宗無子，內閣首輔<b>楊廷和<\/b>立堂弟興獻王之子朱厚熜（嘉靖帝），要求其認孝宗為皇考、改稱親生父為皇叔考。嘉靖帝得<b>張璁、桂萼、方獻夫、霍韜、湛若水<\/b>支持勝出，追尊生父為帝（建湖北鍾祥<b>顯陵<\/b>）。為替皇帝破格追尊尋禮法依據，明中葉後朝廷准許官民<b>追祭始祖<\/b>及興建獨立堂皇的<b>「家廟式祠堂」<\/b>（見康熙年間屈大均<b>《廣東新語》<\/b>）。"]}, {"part": "第四段 · 結論：宗族制度對明清社會的五大影響", "cue": "皇權不下縣、祖嘗、五大功能、制衡專制", "points": ["明清正式行政系統只到縣級，縣官人手經費嚴重不足、鞭長莫及。大祠堂與宗族遂成為國家與個人之間的關鍵社會單元，具備五大功能：① 作為合法的地方禮法制度；② 作為彙集資本的<b>「祖嘗」<\/b>（族產）；③ 維持繼嗣關係的連續性；④ 提供鄉村自治管理方法；⑤ 作為地方保護者，維持國家與個人間的平衡，<b>制衡專制政權的干預<\/b>。"]}], "mustMemorize": ["太上老君 > 釋迦牟尼 > 孔子", "韓愈〈諫迎佛骨表〉與三請大顛", "羅隱《謁文宣王廟》", "宋太宗度僧17萬／983《大正藏》", "盡信書不如無書／以意逆志", "宋神宗《孟子》入科舉／朱熹《四書》", "道統（《傳燈錄》）／書院", "陳淳《北溪字義》淫祀／胡神", "《百丈清規》／范氏義莊／《朱子家禮》", "庶人祭於寢／高祖以下四代／始祖墓祭", "嘉靖大禮議：楊廷和 vs 張璁、桂萼、方獻夫、霍韜、湛若水", "家廟式祠堂／屈大均《廣東新語》／祖嘗"]}, {"id": "pred-2", "code": "預二", "prob": "極高機率 · 85%", "tier": "high", "track": "主線 B 核心延續（L07 + L08 + L12 + L13）", "title": "明清國家體制與族類製造 → 清末社會達爾文主義兩派分歧 → 民初五族共和與國民打造", "prompt": "試比較明、清兩代國家體制如何治理人群（含西南邊陲）並製造不同族類；當清末西方進化論與社會達爾文主義傳入後，改革派與革命派對「人種」與政體的理解有何分歧？民國初年面對什麼危機而提出「五族共和」，並如何推動「從臣民到國民」的轉化？", "thesis": "呂博士核心觀點：「漢族」與「少數民族」並非天生固定，而是國家體制「畫出來、寫出來、做出來」的結果；清末知識分子借西方科學「黃種人」與社會達爾文主義重構政治藍圖，但辛亥革命後的邊疆分裂危機迫使民國重回清帝國的多元族群框架。", "structure": [{"part": "第一段 · 明代人群管理與西南邊陲政策（農業民族國家）", "cue": "民軍匠、里甲110戶、化內化外、1253土司制度", "points": ["<b>核心地帶（編戶齊民）<\/b>：洪武三年頒<b>戶帖<\/b>，劃分<b>民、軍、匠<\/b>三籍；洪武十四年編<b>賦役黃冊<\/b>推行<b>里甲制度<\/b>（110 戶為一里，10 里長＋10 甲，十年排年催辦錢糧、勾攝公事；無役者為畸零）。明中葉里甲崩潰加上美洲白銀流入，演變為按田地折銀的<b>一條鞭法<\/b>。", "<b>化內與化外標準<\/b>：以是否入籍納賦、接受士文化王化區分「良民（漢）」與山區「峒」內不事賦役的「蠻／瑤」（如《宋史》「不事賦役，謂之瑤人」；又見雍正〈諭閩廣正鄉音〉證漢人內部語言本多元）。", "<b>西南邊陲<\/b>：承襲 <b>1253 年忽必烈平定大理<\/b>所創的<b>土司制度<\/b>，明初完備承襲、等級、貢賦、徵調，委任當地酋長世襲間接管理「土民」。"]}, {"part": "第二段 · 清代「一國多法」帝國與雍正改土歸流（製造新族類）", "cue": "大黑天、制誥之寶、二十四旗、理藩院、1727改土歸流與生界部落", "points": ["<b>多民族同君聯合帝國<\/b>：皇太極擊敗察哈爾林丹汗，1632 年獲<b>大黑天（嘛哈噶喇佛）<\/b>確認藏傳佛教轉輪聖王地位（建盛京實勝寺供奉），1635 年獲元玉璽<b>制誥之寶<\/b>取得元朝正統，1636 年改國號大清。設滿洲、蒙古、漢軍<b>二十四旗<\/b>作統治集團，並以<b>理藩院<\/b>統管邊疆與土司。", "<b>「一國多法」四重身份<\/b>：八旗領袖（<b>《八旗則例》<\/b>）＋ 蒙古大汗（<b>《蒙古例》<\/b>）＋ 中原皇帝（<b>《大清律例》<\/b>）＋ 西藏轉輪王（<b>《西藏事例》<\/b>）。", "<b>1727 年雍正「改土歸流」<\/b>：藉口保靖、桑植土司不仁，廢土司派流官。雙重族群效應：① 原土司治下<b>部分苗民納入編戶後漢化<\/b>；② 原本無土司的深山<b>「生界部落」<\/b>反被明確界定為化外的「蠻／土蠻」。（最終官方少數民族身份則為 1950 年代民族識別產物。）"]}, {"part": "第三段 · 清末西方「黃種人」與社會達爾文主義：改革派 vs 革命派", "cue": "伯爾尼爾→林奈→布盧門巴赫、嚴復《天演論》帝國 vs 鄒容《革命軍》民族國家", "points": ["<b>「黃種人」的科學建構<\/b>：馬可波羅原稱東亞人白色；經 1684 <b>伯爾尼爾<\/b> → 1735 <b>林奈《自然系統》<\/b> → 18 世紀末<b>布盧門巴赫<\/b>始建構「黃色／蒙古人種」，19 世紀末結合<b>社會達爾文主義<\/b>（物競天擇、白種最優）引發亡國亡種焦慮。", "<b>改革／立憲派<\/b>：<b>嚴復<\/b> 1898 年出版<b>《天演論》<\/b>（譯赫胥黎），視滿、蒙、漢同屬單一黃種、反對排滿、力主合群抗白；<b>康有為、梁啟超<\/b>倡議會<b>君主立憲<\/b>「保國保種」（梁 1903 年《新民叢報》批排滿混淆了「滿人」與「惡政府」），主張建立多元民族<b>帝國（Empire）<\/b>。", "<b>革命派<\/b>：<b>鄒容<\/b> 1903 年<b>《革命軍》<\/b>將黃種拆成「中國人種（漢等）」與「<b>西伯利亞人種<\/b>（滿蒙等）」，以社會達爾文主義稱排滿共和乃「進化通例」；1905 年孫中山<b>中國同盟會<\/b>「驅除韃虜、恢復中華、創立民國」，追求單一漢族<b>民族國家（Nation）<\/b>。"]}, {"part": "第四段 · 民初「五族共和」大轉折與「從臣民到國民」（L12 + L13）", "cue": "1911.12.1外蒙獨立、1912.1.1五族共和、梁啟超《新民說》、國旗與城市的革命", "points": ["<b>政治難題與「五族共和」<\/b>：武昌起義喊「興漢滅滿」激化對立，清亡打破同君聯合紐帶，<b>1911 年 12 月 1 日外蒙宣佈獨立<\/b>，內蒙王公動搖。孫中山被迫調整論述，於 <b>1912 年 1 月 1 日〈中華民國臨時大總統宣言書〉<\/b>提出<b>「五族共和」<\/b>（合漢、滿、蒙、回、藏諸地為一國、諸族為一人），實質回歸清帝國多元模式與康梁舊主張。", "<b>打造現代「國民」（L13 延伸加分）<\/b>：針對<b>梁啟超《新民說》<\/b>所言中國向來「有部民而無國民」，民國以「炎黃子孫」完成「皇統→國統」轉化，透過新式課室、童軍、三代國旗（黃龍旗→<b>五色旗<\/b>→青天白日滿地紅旗）、服制與 1929 孫中山奉安大典打造公民，社會重心由「皇帝與鄉村」翻轉為<b>「總統與城市」<\/b>。"]}], "mustMemorize": ["民、軍、匠三籍／里甲110戶／一條鞭法", "1253忽必烈平大理／土司制度", "1632大黑天（實勝寺）／1635制誥之寶", "滿蒙漢軍二十四旗／理藩院／一國多法四套法律", "1727雍正改土歸流（保靖、桑植）／生界部落（土蠻）", "1684伯爾尼爾→1735林奈→布盧門巴赫（黃種人）", "1898嚴復《天演論》／康梁／多元帝國（Empire）", "1903鄒容《革命軍》／西伯利亞人種／單一民族國家（Nation）", "1903梁啟超區分「滿人」與「惡政府」", "1911.12.1外蒙獨立／1912.1.1〈臨時大總統宣言書〉五族共和", "梁啟超《新民說》有部民而無國民／五色旗／總統與城市"]}, {"id": "pred-3", "code": "預三", "prob": "高機率 · 70%", "tier": "mid", "track": "主線 A 向前延伸（L04 + L05）", "title": "從「佛光下的中古帝王」到「宋代儒佛分手」：唐宋佛教興衰與思想轉折", "prompt": "試析魏晉隋唐時期統治者為何大力借助佛教意識形態治國，以及唐代「頓悟」與售賣度牒如何引發 845 年「會昌滅佛」？承接此脈絡，為何宋初社會仍一片崇佛，儒生最終又如何領導儒學復興？", "thesis": "呂博士核心觀點：一個時代的思想政策皆為解決當時的政治難題。中古胡人政權與女帝武則天靠佛教「護法模式」解決合法性危機；安史之亂為籌軍費打破出家考試制引發滅佛；但佛教已深入民間，故宋儒必須進行內部思想革命方能重奪社會秩序主導權。", "structure": [{"part": "第一段 · 中古「護法模式」與帝王合法性（L04）", "cue": "法施＋財施、一佛一轉輪王、曇曜五窟、武則天《大雲經疏》", "points": ["<b>護法模式（Dharmaraksa Model）<\/b>：由僧團<b>法施<\/b>與轉輪王及民眾<b>財施<\/b>組成，表現為「一佛一轉輪王」（《悲華經》）。", "<b>解決兩大政治難題<\/b>：① 魏晉南北朝華北胡人政權為籠絡中亞與多元民心，開鑿<b>曇曜五窟<\/b>（皇帝即如來）；② 公元 690 年女帝<b>武則天<\/b>改唐為周，僧法明撰<b>《大雲經疏》<\/b>稱其為彌勒下生、轉輪王，並建敦煌 96 窟 35.5 米「北大像」及推動<b>觀音女性化<\/b>。"]}, {"part": "第二段 · 唐初佛寺考核制、神會賣度牒與 845 會昌滅佛（L04）", "cue": "玄奘考僧、安史之亂香水錢、頓悟破考試制、845唐武宗滅佛", "points": ["<b>唐初嚴控僧數<\/b>：玄奘 13 歲考僧落榜、20 歲受戒，說明唐初佛寺乃高級學術機構，因僧人免差役故朝廷嚴格控制人數。", "<b>安史之亂的制度裂口<\/b>：755 年財政枯竭，唐玄宗下令買<b>度牒（香水錢）<\/b>；756 年南宗<b>神會<\/b>藉惠能<b>「頓悟」<\/b>在洛陽開剃度大會籌軍費，打破靠考試出家的制度，為逃避差役者大開方便之門。", "<b>845 年會昌滅佛<\/b>：唐武宗因財政日拙，下令 50 歲以下僧尼還俗，重創寺院經濟。"]}, {"part": "第三段 · 滅佛未滅根基：宋初崇佛與儒學內部革命（L05）", "cue": "韓愈三請大顛、宋太宗度僧17萬、孟子四書道統書院家禮", "points": ["即使歷經滅佛，晚唐宋初地方社會仍以佛寺為中心（韓愈三請大顛、羅隱詩、宋太祖派 157 僧赴西域、宋太宗度僧 17 萬與《大正藏》）。", "宋儒遂放棄單純政治排佛，展開內部革新：批漢唐訓詁 → 借《孟子》與《四書》 → 立「道統」與「書院」 → 陳淳斥淫祀、朱熹訂《朱子家禮》，真正重塑世俗生活秩序。"]}], "mustMemorize": ["護法模式（法施＋財施／一佛一轉輪王）", "北魏曇曜五窟", "武則天690稱帝／《大雲經疏》彌勒下生／北大像／女相觀音", "玄奘考僧／《大唐西域記》／《心經》回譯說", "755安史之亂／度牒「香水錢」／神會與惠能「頓悟」", "845年唐武宗「會昌滅佛」（50歲以下還俗）", "宋儒改革四大支柱（孟子四書、道統、書院、淫祀與家禮）"]}, {"id": "pred-4", "code": "預四", "prob": "高機率 · 65%", "tier": "mid", "track": "主線 B 近代聚焦（L10 + L12 + L13）", "title": "地方武裝化、清末救國路線分歧與辛亥革命的現實轉向", "prompt": "清中後期太平天國之亂如何促成「地方社會的武裝化」？此一背景如何體現在 1911 年辛亥革命（如廣州光復）的進程中？試進一步比較清末改革派與革命派的救國方略，並剖析民國建立後「五族共和」與「城市的革命」之歷史意義。", "thesis": "呂博士核心觀點：辛亥革命並非知識分子按劇本推進的理想革命，而是充滿偶然性與地方武裝壓力的現實妥協（廣州西關商人為防四鄉團練搶掠才支持共和）；民國雖建立現代國民符號，卻將權力重心由鄉村轉移至城市。", "structure": [{"part": "第一段 · 太平天國與地方社會的武裝化（L10）", "cue": "廣西土客械鬥、毀甘王爺廟、1848楊蕭附體奪權、團練興起", "points": ["太平天國本質為「披著基督教外衣的中國傳統叛亂」：源於廣西紫荊山<b>土客械鬥<\/b>，被排斥在土著社廟權威外的客籍拜上帝會藉毀廟（如<b>甘王爺<\/b>）挑戰土著聯盟；1848 年<b>楊秀清（上帝）<\/b>、<b>蕭朝貴（耶穌）<\/b>以傳統童乩附體方式奪得實權，洪秀全退居名義教主。", "清廷正規軍無力平亂，被迫依靠地方紳商組建<b>團練<\/b>，開啟晚清民初<b>中國地方社會的武裝化<\/b>。"]}, {"part": "第二段 · 清末改革派 vs 革命派與辛亥革命在廣州（L12）", "cue": "嚴復康梁帝國 vs 鄒容同盟會民族國家、鳳山被刺、西關商人文瀾書院、陳炯明", "points": ["面對社會達爾文主義，改革派（嚴復《天演論》、康梁）主張滿漢同屬黃種、行君主立憲多元帝國；革命派（鄒容《革命軍》、同盟會）劃分中國人種與西伯利亞人種、倡排滿單一民族共和國。", "<b>廣州辛亥革命的現實計算<\/b>：1911.10 武昌起義後，廣州八旗將軍<b>鳳山<\/b>（10 月 25 日）被炸死。<b>西關商人<\/b>最怕的不是革命黨，而是城外<b>四鄉團練<\/b>藉革命搶掠，遂於 10 月 29 日投票支持共和並在<b>文瀾書院<\/b>與八旗達成「彼此不相侵犯，共維公安」，聯絡香港胡漢民。最終 1912 年初由海豐團練領袖<b>陳炯明<\/b>裁去九成民兵，廣州解圍。"]}, {"part": "第三段 · 五族共和與「城市的革命」（L12 + L13）", "cue": "1911.12.1外蒙獨立、1912.1.1五族共和、梁啟超新民說、皇帝與鄉村→總統與城市", "points": ["清亡後 1911.12.1 外蒙獨立迫使孫中山於 1912.1.1 放棄單一漢族國家論，提出<b>「五族共和」<\/b>（回歸清帝國多元模式與康梁舊主張）。", "民國透過《新民說》「部民→國民」、國旗演變（黃龍旗→五色旗→青天白日滿地紅旗）、新式教育與奉安大典重塑公民，使中國由「皇帝與民（政府與鄉村）」轉變為<b>「總統與國民（政府與城市）」<\/b>，是一場「城市的革命」，鄉村反被邊緣化。"]}], "mustMemorize": ["韓山文《太平天國起義記》／梁發《勸世良言》", "廣西土客械鬥／毀甘王爺廟／1848楊秀清、蕭朝貴附體", "團練與地方社會武裝化", "廣州鳳山被刺／西關商人／1911.10.29文瀾書院議和／陳炯明裁民兵", "1911.12.1外蒙獨立／1912.1.1五族共和", "皇帝與鄉村 → 總統與城市（城市的革命）"]}, {"id": "pred-5", "code": "預五", "prob": "最大黑馬 · 45%", "tier": "dark", "track": "財政與商業制度線（L07 + L09 + L11）", "title": "制度與市場的脫節：明初里甲、清代陋規與清末現代公司法的引入", "prompt": "試從明代戶籍稅收改革（里甲制至一條鞭法）與清代中央財政集權（「永不加賦」與「火耗／陋規」），分析為何傳統中國官僚體制常與市場經濟脫節？及至 19 世紀末，這種制度局限如何阻礙中國發展現代大工業，並促成 1904 年《公司法》的誕生？", "thesis": "呂博士核心觀點：清代「貪污（陋規）」並非單純個人道德問題，而是國家固定財政制度無法跟上通脹與人口暴增的必然產物；同樣，19 世紀中國無法靠傳統商業集資建鐵路工廠，根源在於缺乏商法、現代會計與「有限負債權」。", "structure": [{"part": "第一段 · 明代里甲崩潰與一條鞭法（L07）", "cue": "民軍匠、110戶黃冊、四大逃役、美洲白銀與折銀", "points": ["明初靠戶帖與里甲制（110 戶一里、催辦錢糧、勾攝公事）將稅役綁在戶口，因差役無限額遭<b>分家析產（偽造畸零）、別縣買田、寄莊、黑戶<\/b>瓦解。", "伴隨美洲白銀經馬尼拉大量流入（全漢昇估 4.3 億兩），地方官改以難隱藏的<b>田地<\/b>評稅並<b>折銀<\/b>，成<b>一條鞭法<\/b>。"]}, {"part": "第二段 · 清代中央財政集權與「陋規」的制度真相（L09）", "cue": "賦役全書80%＋奏銷制、1711永不加賦、人口4.5億、火耗歸公、1820道光受挫", "points": ["清戶部以<b>《賦役全書》<\/b>收走 80% 稅收（留用 20%）並設<b>奏銷制<\/b>；<b>1711 年康熙「滋生人丁，永不加賦」<\/b>完善攤丁入地，令田賦成唯一固定低稅源。", "1700–1850 年通脹嚴重（蘇州米價 0.83→2.18 兩）且人口由 1.5 億暴增至 4.5 億，地方嚴重缺錢，只能收<b>火耗<\/b>與巡撫四節賀禮（重評<b>和珅<\/b>：傳統道德史觀把制度危機歸罪個人）。", "雍正<b>「火耗歸公」<\/b>（公費銀、<b>養廉銀<\/b>）最大得益者是巡撫，縣官財源大減反致<b>「耗上加耗」<\/b>；1661 <b>自封投櫃<\/b>因路費過高反衍生吏役<b>包收／包徵<\/b>與士紳<b>包攬<\/b>；<b>1820 年道光<\/b>採軍機大臣<b>英和<\/b>建議清查陋規，遭資深官僚集體反對作罷，反證陋規是支撐龐大官僚的必需暗費。"]}, {"part": "第三段 · 清末傳統商業局限與公司法革命（L11）", "cue": "車床、刑律、四柱帳缺折舊壞帳、開中法→綱法、官督商辦、1856有限負債權、1865香港／1904清公司法", "points": ["傳統商業四大盲點：① 缺乏<b>車床<\/b>等精細造鐵工具；② 法律屬<b>刑律<\/b>、地方官只懂土地不懂商債；③ <b>四柱帳<\/b>只記現金流，缺乏<b>折舊<\/b>與<b>壞帳<\/b>（如馮諼焚券市義僅屬道德義舉）；④ 明廷以世襲專賣<b>綱法<\/b>取代<b>開中法<\/b>，取締鹽引期貨市場；且傳統行<b>包工制度<\/b>避管理費，不如現代<b>工廠制度<\/b>靠會計降管理費。", "無公司法前只靠<b>家族控產<\/b>與<b>官督商辦<\/b>（盛宣懷輪船招商局，股票帶固定<b>官利<\/b>如債券）。經英國 <b>1856 年有限負債權<\/b>法律革命、<b>香港 1865 年《公司法》<\/b>示範與 <b>1902 年《馬凱條約》<\/b>催化，清廷於 <b>1904 年<\/b>頒布商人法、公司法、商會法（但 20 世紀中國企業內家族仍是核心、政治庇護仍屬必需）。"]}], "mustMemorize": ["賦役全書（留20%繳80%）／奏銷制", "1711康熙「滋生人丁，永不加賦」／人口1.5→4.5億", "火耗歸公（巡撫得益、養廉銀、耗上加耗）", "1661自封投櫃／吏役包收包徵／士紳包攬", "1820道光清查陋規（英和受挫）", "四柱帳缺「折舊」「壞帳」／開中法→綱法", "包工制度（避管理費）vs 工廠制度（會計省管理費）", "1856英國有限負債權／1865香港公司法／1902馬凱條約／1904清公司法"]}, {"id": "pred-6", "code": "預六", "prob": "次黑馬 · 35%", "tier": "dark", "track": "政權合法性與皇權演變線（L02 + L03 + L04 + L06）", "title": "從「天命靡常」到「家臣政治」：中國古代政權合法性與君臣關係的演變", "prompt": "試以西周「天命革命說」、秦漢《五德終始說》與政治儒學、隋唐佛教「護法模式」，以及宋與金元的政體差異為例，探討中國古代政權如何建構統治合法性，並分析金元政治如何改變宋代文官傳統、塑造明初專制皇權。", "thesis": "呂博士核心觀點：中國古代政治並非一成不變的專制；從西周以普世道德制約王權、漢儒以《春秋》議政、宋代「與士大夫治天下」，到金元引入主奴色彩的杖責與「那可兒」家臣政治，皇權專制是在多重歷史轉折中逐步膨脹的。", "structure": [{"part": "第一段 · 西周革命理論與秦漢大一統合法性（L02 + L03）", "cue": "天命靡常惟德是輔、敬德保民慎罰、五德終始說、董仲舒春秋決獄", "points": ["西周破除商代「天命恆常論」與人祭（周公禁人祭），提出<b>「天命靡常、惟德是輔」<\/b>（敬德、保民、慎罰），天命降於周王（許倬雲）使王權受道德制約。", "秦始皇借鄒衍<b>《五德終始說》<\/b>行水德（黑龍符應、尚黑、數以六紀、德水）與泰山封禪；漢武帝封禪改元元封，<b>董仲舒《天人三策》<\/b>以《春秋》大一統與天人感應建立最高議事標準（雋不疑決假太子案），但災異說終反噬西漢（京房、甘忠可《包元太平經》）為王莽利用。"]}, {"part": "第二段 · 中古佛教「護法模式」與宋代文官政治（L04 + L05 + L06）", "cue": "一佛一轉輪王、趙普三策、與士大夫治天下、理性型統治模式", "points": ["北魏（曇曜五窟）與武則天（《大雲經疏》彌勒／轉輪王）借佛教護法模式解決胡人政權與女帝合法性危機。", "北宋矯正五代軍閥亂局（馮道五朝八姓十一君），採<b>趙普三策<\/b>（稍奪其權、制其錢穀轉運使、收其精兵禁軍）建立純粹文官官僚政治，「與士大夫治天下」、無內朝無內亂（朱熹理性型統治模式；歲幣不足財政 2%，非積貧積弱）。"]}, {"part": "第三段 · 遼金元北族政體與明初專制皇權的成形（L06）", "cue": "遼兩面官、金行台尚書省與杖責大臣、元汗權庫里台與那可兒主奴關係", "points": ["遼創<b>兩面官<\/b>（北面管契丹、南面管漢人）並開啟北京為中心；金 1137 創<b>行台尚書省<\/b>、1202 定<b>土德<\/b>自認北宋正統，卻開啟皇帝動輒<b>杖責大臣<\/b>之傳統。", "元朝以<b>庫里台<\/b>誓辭契約與家臣<b>那可兒（伴當）<\/b>治國（少子守灶與漢嫡長子衝突），使君臣成為世代隸屬的<b>主奴關係<\/b>、內外朝不分。金元「貴族政治回歸＋皇權膨脹」直接塑造了明初「果於戮辱，視士大夫若僕隸」的專制皇權與宦官膨脹。"]}], "mustMemorize": ["商天命恆常／人祭13,000人牲 vs 周天命靡常／敬德保民慎罰", "許倬雲：天命降於周王非周人", "鄒衍《五德終始說》／秦水德／董仲舒《天人三策》／雋不疑", "趙普三策（奪權、制錢穀轉運使、收精兵禁軍）", "遼兩面官／金行台尚書省、1202土德、杖責大臣", "元安答、那可兒（主奴關係）、庫里台、少子守灶 → 明初專制皇權"]}], "songMemory": [{"group": "一、晚唐至宋初：崇佛格局與儒學危機（寫任何宋代題必做引言）", "items": [{"id": "sm-1", "key": "唐代三教地位排序", "val": "<b>太上老君 > 釋迦牟尼 > 孔子<\/b>；地方佛寺獲貴族土豪大量封地且免除徭役，是地方社會的政治、經濟與社會中心。"}, {"id": "sm-2", "key": "韓愈（768–824）的理想與現實", "val": "810 年責好友柳宗元親佛；819 年因唐憲宗迎法門寺佛指骨上<b>〈諫迎佛骨表〉<\/b>被貶潮州。但在崇佛的嶺南為讓百姓交稅服役，務實寫三封《與大顛師書》（<b>韓愈三請大顛<\/b>）及《祭鱷魚文》，反證佛教根深蒂固。"}, {"id": "sm-3", "key": "羅隱《謁文宣王廟》", "val": "晚唐詩人羅隱寫孔廟荒涼：<b>「九仞蕭牆堆瓦礫，三間茅殿走狐狸」<\/b>，呈現晚唐儒學窘境。"}, {"id": "sm-4", "key": "宋初皇室崇佛兩大數據", "val": "① <b>宋太祖（966）<\/b>派行勤和尚等 <b>157 人<\/b>出使西域；② <b>宋太宗（976）<\/b>度僧尼達 <b>17 萬<\/b>、修五台／峨眉／天台佛寺，並於 <b>983 年<\/b>敕令編修<b>《大正藏》<\/b>。"}]}, {"group": "二、宋儒改革儒學「四步曲」（丙部主線 A 滿分骨幹）", "items": [{"id": "sm-5", "key": "第一步：批判漢唐舊經學", "val": "宋儒反省單純口頭排佛無效，認為漢朝以降沉迷於《春秋》引證與繁瑣的<b>章句訓詁經學<\/b>，才是將儒學推向僵化滅亡的主因，遂對傳統注疏萌生懷疑批判。"}, {"id": "sm-6", "key": "第二步：借《孟子》解經＋升格《四書》", "val": "效法孟子「辟異端、專言仁義」，用<b>「盡信書不如無書」<\/b>與<b>「以意逆志」<\/b>突破舊注。經歐陽修、王安石、二程、朱熹推崇，<b>宋神宗年間《孟子》入科舉<\/b>；南宋朱熹結集《論語》《孟子》《大學》《中庸》為<b>《四書》<\/b>，逐步取代《五經》。"}, {"id": "sm-7", "key": "第三步：仿佛教建「道統」與「書院」", "val": "仿照佛教重視師徒「法統」的文獻（<b>《寶林傳》《傳燈錄》《釋門正統》《佛祖統紀》<\/b>）建立儒家<b>道統<\/b>；仿佛寺叢林講學廣建<b>書院<\/b>（「傳道授業解惑」）作理學傳播陣地。"}, {"id": "sm-8", "key": "第四步：斥「淫祀」＋《朱子家禮》分手", "val": "南宋<b>陳淳《北溪字義》<\/b>批「不當祭而祭皆曰<b>淫祀<\/b>」，斥老氏設醮與釋迦「胡神」搞亂祀典；朱熹參考唐<b>《百丈清規》<\/b>制訂<b>《朱子家禮》<\/b>（配合北宋<b>范氏義莊 1050–1760<\/b>）規範冠婚喪祭生命周期，重奪世俗秩序。"}]}, {"group": "三、宋代文官政治與「積貧積弱」反思（MC／填充高頻＋長答加分）", "items": [{"id": "sm-9", "key": "趙普三策（防五代軍閥政變）", "val": "針對五代馮道「五朝八姓十一君」亂局，趙普獻策<b>「稍奪其權、制其錢穀、收其精兵」<\/b>：文官權知州府、地方設<b>轉運使<\/b>掌財賦、編中央禁軍（三年一調動、募兵制）。"}, {"id": "sm-10", "key": "精英轉型與「理性型統治模式」", "val": "精英演變：唐代（門閥／世家大族）→ 北宋（學者官員／文官家族）→ 南宋（文人／地方精英）。宋代號稱<b>「與士大夫治天下」<\/b>（無內朝無內亂）；<b>朱熹<\/b>謂「道德不同於政治體系，政治之上的權威屬於掌握正確學術的人」。"}, {"id": "sm-11", "key": "質疑「積貧積弱」說", "val": "宋元明皆無此說（王夫之《宋論》謂「積弱實不在貧」），近代<b>翦伯贊<\/b>正式提出詞組、錢穆強調貧弱。實則明代財政僅北宋三分之一；<b>1004 澶淵之盟<\/b>歲幣（20 萬匹帛、10 萬兩銀）不足宋財政 <b>2%<\/b> 且貿易可補償，宋遼互稱兄弟與南北朝。"}]}], "mingQingMemory": [{"group": "一、明代戶籍、稅收與嘉靖大禮議（橫跨主線 A 與主線 B）", "items": [{"id": "mq-1", "key": "明初戶帖與「民、軍、匠」三籍", "val": "1368 朱元璋建明，洪武三年頒<b>戶帖<\/b>（半印勘合，官隱瞞斬、民躲避充軍），全國戶口分<b>民戶<\/b>（含儒生醫生）、<b>軍戶<\/b>、<b>匠戶<\/b>三類（另有鹽灶、僧道）。"}, {"id": "mq-2", "key": "里甲制度與賦役黃冊（洪武十四年）", "val": "以 <b>110 戶為一里<\/b>（10 戶里長＋10 甲百戶，十年輪值稱<b>排年<\/b>），無役鰥寡孤獨為<b>畸零<\/b>；據《大明律》負責<b>「催辦錢糧」<\/b>與<b>「勾攝公事」<\/b>。"}, {"id": "mq-3", "key": "四大逃役手法與「一條鞭法」", "val": "逃役四法：① <b>分家析產<\/b>（製造有丁無田／有田無丁偽造畸零）；② 本縣入籍別縣買田；③ <b>寄莊<\/b>；④ <b>黑戶<\/b>。明中葉里甲崩潰加上美洲白銀經馬尼拉流入（全漢昇 4.3 億兩／弗蘭克 19.2 億兩），地方官改以<b>田地<\/b>評稅並<b>折銀<\/b>，成<b>一條鞭法<\/b>，釋放勞動力。"}, {"id": "mq-4", "key": "《朱子家禮》vs 嘉靖大禮議後宗族祠堂", "val": "<b>朱熹《家禮》<\/b>：居室正廳設神龕（<b>庶人祭於寢<\/b>）、僅祀<b>高祖以下四代（小宗）<\/b>、始祖僅墓祭。<b>嘉靖大禮議<\/b>（張璁、桂萼、方獻夫、霍韜、湛若水勝過首輔<b>楊廷和<\/b>追尊興獻王、建顯陵）後，朝廷准許官民<b>追祭始祖<\/b>及興建獨立堂皇<b>「家廟式祠堂」<\/b>（屈大均《廣東新語》）。"}, {"id": "mq-5", "key": "明清宗族五大功能與「祖嘗」", "val": "因清代行政只到縣級，宗族成國家與個人間的穩定單元：① 合法禮法制度；② 彙集資本的<b>祖嘗<\/b>；③ 繼嗣連續性；④ 宗族管理方法；⑤ 作為地方保護者<b>制衡專制干預<\/b>。"}]}, {"group": "二、明清政體與族類製造（丙部主線 B 核心）", "items": [{"id": "mq-6", "key": "化內化外與西南「土司制度」", "val": "傳統以入籍納賦、受士文化王化區分「化內（民／漢）」與山區不事賦役的「化外（蠻瑤）」（並見 1728 雍正〈諭閩廣正鄉音〉證漢人語言本多元）。<b>1253 忽必烈平大理<\/b>始創<b>土司制度<\/b>，明初完備承襲等級貢賦，委當地酋長世襲間接管理「土民」。"}, {"id": "mq-7", "key": "清帝國合法性：大黑天＋制誥之寶", "val": "皇太極敗察哈爾林丹汗：<b>1632 年<\/b>獲<b>大黑天（嘛哈噶喇佛）<\/b>確認藏傳佛教轉輪聖王地位（1638 建盛京<b>實勝寺<\/b>供奉）；<b>1635 年<\/b>多爾袞獲元玉璽<b>制誥之寶<\/b>取得元朝正統；<b>1636 年<\/b>改國號大清。"}, {"id": "mq-8", "key": "清「一國多法」帝國與理藩院", "val": "滿、蒙、漢、藏四族同君聯合，設滿洲、蒙古、漢軍<b>二十四旗<\/b>（可通婚選秀）與<b>理藩院<\/b>，行四套法律：八旗領袖（<b>《八旗則例》<\/b>）、蒙古大汗（<b>《蒙古例》<\/b>）、中原皇帝（<b>《大清律例》<\/b>）、西藏轉輪王（<b>《西藏事例》<\/b>）。"}, {"id": "mq-9", "key": "1727 年雍正「改土歸流」雙重效應", "val": "雍正五年藉口<b>保靖、桑植<\/b>土司不仁，廢土司派流官：① 原土司下<b>部分苗民漢化<\/b>入籍；② 無土司的深山<b>「生界部落」<\/b>反被明確界定為化外「蠻／土蠻」。（現代少數民族身份最終由 1950 年代中共民族識別確定。）"}]}, {"group": "三、清代財政陋規、清末思潮與民初五族共和（主線 B 下半＋黑馬必背）", "items": [{"id": "mq-10", "key": "清代結構性缺錢、火耗歸公與道光受挫", "val": "戶部《賦役全書》收 80%（留 20%）＋<b>奏銷制<\/b>；<b>1711 康熙「滋生人丁，永不加賦」<\/b>令田賦成唯一固定財源，面對通脹與人口暴增（1.5→4.5 億）迫使地方收<b>火耗<\/b>與四節賀禮。雍正<b>火耗歸公<\/b>（公費銀、<b>養廉銀<\/b>）令巡撫得益、縣官反<b>耗上加耗<\/b>；1661 <b>自封投櫃<\/b>衍生吏役包收與士紳包攬；<b>1820 道光<\/b>聽軍機大臣<b>英和<\/b>清查陋規遭群臣反對作罷。"}, {"id": "mq-11", "key": "西方「黃種人」系譜與社會達爾文主義", "val": "馬可波羅原稱東亞人白色；「黃種人」源於歐洲科學論述：<b>1684 伯爾尼爾<\/b> → <b>1735 林奈《自然系統》<\/b> → 18 世紀末<b>布盧門巴赫<\/b>（蒙古人種），19 世紀末結合社會達爾文主義（白種最優）引發亡國亡種危機。"}, {"id": "mq-12", "key": "改革派（帝國）vs 革命派（民族國家）", "val": "<b>改革派<\/b>：<b>1898 嚴復《天演論》<\/b>視滿蒙漢同為單一黃種、反排滿；<b>康有為、梁啟超<\/b>倡君主立憲多元民族<b>帝國（Empire）<\/b>（梁 1903 區分「滿人」與「惡政府」）。<b>革命派<\/b>：<b>1903 鄒容《革命軍》<\/b>將黃種拆成「中國人種（漢等）」vs「<b>西伯利亞人種<\/b>（滿蒙等）」，以進化論證排滿共和；<b>1905 同盟會<\/b>倡單一漢族<b>民族國家（Nation）<\/b>。"}, {"id": "mq-13", "key": "1911 廣州光復、外蒙獨立與「五族共和」", "val": "1911.10 鳳山被刺後，廣州西關商人為防城外<b>四鄉團練<\/b>搶掠，於<b>文瀾書院<\/b>與八旗議和並轉支持共和（後陳炯明裁民兵解圍）。清亡後 <b>1911.12.1 外蒙獨立<\/b>，孫中山於 <b>1912.1.1〈臨時大總統宣言書〉<\/b>提出<b>「五族共和」<\/b>（合漢滿蒙回藏，五色旗），實質回歸清帝國多元模式與康梁主張。"}]}], "quotes": [{"era": "宋代 · 主線 A", "src": "羅隱《謁文宣王廟》", "quote": "九仞蕭牆堆瓦礫，三間茅殿走狐狸……儻使小儒名稍立，豈教吾道受棲遲。", "use": "寫晚唐佛道獨大、儒學極度衰微的絕佳開場引文。"}, {"era": "宋代 · 主線 A", "src": "南宋・陳淳《北溪字義》", "quote": "大凡不當祭而祭，皆曰淫祀……後世祀典，只緣佛老來，都亂了……如釋迦亦是胡神，與中國人何相關？", "use": "說明宋儒如何從禮制與祭祀分際劃清儒佛界線、斥佛為胡神。"}, {"era": "宋代 · 主線 A", "src": "朱熹政治觀", "quote": "道德不同於政治體系，政治之上的權威是屬於那些掌握正確學術的人。", "use": "總結宋代士大夫「理性型統治模式」與道統高於政統的思想高度。"}, {"era": "明代 · 主線 A/B", "src": "《明史・食貨志》（里甲制度）", "quote": "以一百十戶為一里，推丁糧多者十戶為長，餘百戶為十甲……凡十年一周，曰排年……鰥寡孤獨不任役者，附十甲後為畸零。", "use": "寫明代戶籍與人群治理必引史料，精準呈現里甲結構。"}, {"era": "清代 · 主線 B", "src": "雍正〈諭閩廣正鄉音〉（1728）", "quote": "惟有福建廣東兩省之人，仍系鄉音，不可通曉……官民上下，語言不通，必致胥吏從中代為傳達，於是添飾假借，百弊從生。", "use": "論證「漢人」內部語言本就極度多元，族群是由國家體制建構的。"}, {"era": "清代 · 黑馬財政", "src": "孫玉庭等奏摺（1820）", "quote": "直省陋規，本干例禁，方今府廳州縣，固不能不藉地方舊有之出息，以充辦公之需。", "use": "論證清代陋規雖不合法卻是支撐龐大官僚運作的必需經費（道光改革受挫）。"}, {"era": "清末 · 主線 B", "src": "梁啟超〈政治學大家伯倫知理之學說〉（1903）", "quote": "排滿者以其為滿人而排之乎？抑以其為惡政府而排之乎？……以是為鼓舞之手段則可，以是為確實之理論則不可。", "use": "精準呈現清末立憲派反駁革命派「排滿」論的核心理據。"}, {"era": "民初 · 主線 B", "src": "孫中山〈中華民國臨時大總統宣言書〉（1912.1.1）", "quote": "國家之本在於人民，合漢、滿、蒙、回、藏諸地為一國，即合漢、滿、蒙、回、藏諸族為一人，是曰民族之統一。", "use": "收束「五族共和」論轉向的壓軸原典引文。"}, {"era": "民初 · L13 延伸", "src": "梁啟超《新民說》", "quote": "昔者吾中國有部民而無國民……有可以為一個人、一家人、一鄉一族人、天下人之資格；而獨無可以為一國國民之資格。", "use": "寫「從臣民到國民」與現代國家意識誕生的核心名言。"}]};
+const STORE_KEY = 'gena2322_essay_guide_v1';
+
+let state = {
+  theme: 'light',
+  sidebarCollapsed: false,
+  checkedMem: [],
+  activePred: 'pred-1'
+};
+let clozeOn = false;
+let skeletonMode = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', state.theme || 'light');
+  document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '淺色' : '深色';
+  document.getElementById('app').classList.toggle('sidebar-collapsed', !!state.sidebarCollapsed);
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateCounts();
+}
+function resetProgress() {
+  if (!confirm('確定要清除所有已勾選的必背進度嗎？')) return;
+  state.checkedMem = [];
+  saveState();
+  renderMemoryList('song-list', DATA.songMemory);
+  renderMemoryList('mq-list', DATA.mingQingMemory);
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '淺色' : '深色';
+  saveState();
+}
+function toggleCloze() {
+  clozeOn = !clozeOn;
+  document.body.classList.toggle('cloze-on', clozeOn);
+  const btn = document.getElementById('cloze-btn');
+  btn.textContent = clozeOn ? '關閉重點遮罩' : '開啟重點遮罩';
+  btn.classList.toggle('btn-accent', clozeOn);
+  if (!clozeOn) document.querySelectorAll('.prose b.revealed').forEach(el => el.classList.remove('revealed'));
+}
+
+function toggleMobileSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('open', open);
+}
+function handleSidebarToggle() {
+  if (window.innerWidth <= 960) {
+    const isOpen = document.getElementById('sidebar').classList.contains('open');
+    toggleMobileSidebar(!isOpen);
+  } else {
+    state.sidebarCollapsed = !state.sidebarCollapsed;
+    document.getElementById('app').classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+    saveState();
+  }
+}
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key === '[' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); handleSidebarToggle(); }
+});
+
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+  toggleMobileSidebar(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+// Click to reveal cloze words
+document.addEventListener('click', e => {
+  if (clozeOn && e.target.tagName === 'B' && e.target.closest('.prose')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+
+// Predictions
+function selectPred(id) {
+  state.activePred = id;
+  saveState();
+  renderPredictions();
+}
+function toggleSkeleton() {
+  skeletonMode = !skeletonMode;
+  renderPredictions();
+}
+function renderPredictions() {
+  document.getElementById('pred-tabs').innerHTML = DATA.predictions.map(p => `
+    <button class="pred-tab ${p.id === state.activePred ? 'active' : ''}" onclick="selectPred('${p.id}')">
+      <span class="seal-sm ${p.tier === 'high' ? 'high' : ''}">${p.code}</span>
+      <span>${p.title.slice(0, 14)}${p.title.length > 14 ? '…' : ''}</span>
+    </button>
+  `).join('');
+
+  const p = DATA.predictions.find(x => x.id === state.activePred) || DATA.predictions[0];
+  document.getElementById('pred-detail').innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="num" style="font-size:12px;color:${p.tier==='high'?'var(--accent)':'var(--text-2)'};font-weight:500;">${p.prob}</span>
+          <span class="meta">${p.track}</span>
+        </div>
+        <button class="btn btn-sm ${skeletonMode ? 'btn-primary' : ''}" onclick="toggleSkeleton()">${skeletonMode ? '展開完整論述' : '只留段落骨架（默背測試）'}</button>
+      </div>
+      <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:500;">${p.title}</h3>
+      <div class="prompt-box">${p.prompt}</div>
+      <div class="thesis-strip prose">${p.thesis}</div>
+
+      <div style="margin-bottom:20px;">
+        ${p.structure.map((s, idx) => `
+          <div class="para-card">
+            <div class="para-head" onclick="const b=this.nextElementSibling;b.style.display=b.style.display==='none'?'block':'none';">
+              <div>
+                <div class="para-title">${s.part}</div>
+                <div class="para-cue">關鍵線索：${s.cue}</div>
+              </div>
+              <svg class="icon" style="color:var(--text-3);" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="para-body prose" style="display:${skeletonMode ? 'none' : 'block'};">
+              <ul>${s.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div>
+        <div class="card-title" style="margin-bottom:10px;">本題必背核心名詞與年代</div>
+        <div class="kw-list prose">
+          ${p.mustMemorize.map(k => `<span class="kw-chip"><b>${k}</b></span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Evolution
+function renderEvolution() {
+  document.getElementById('evo-tbody').innerHTML = DATA.evolution.map(r => `
+    <tr>
+      <td>${r.year}</td>
+      <td><div>${r.q1}</div><span class="pill-meta">${r.q1Tag}</span></td>
+      <td><div>${r.q2}</div><span class="pill-meta">${r.q2Tag}</span></td>
+    </tr>
+  `).join('');
+}
+
+// Memory lists
+function toggleMem(id) {
+  const i = state.checkedMem.indexOf(id);
+  if (i >= 0) state.checkedMem.splice(i, 1); else state.checkedMem.push(id);
+  saveState();
+  renderMemoryList('song-list', DATA.songMemory);
+  renderMemoryList('mq-list', DATA.mingQingMemory);
+}
+function renderMemoryList(targetId, groups) {
+  document.getElementById(targetId).innerHTML = groups.map(g => `
+    <div class="mem-group">
+      <div class="mem-group-title">${g.group}</div>
+      ${g.items.map(it => {
+        const done = state.checkedMem.includes(it.id);
+        return `
+          <label class="mem-row ${done ? 'done' : ''}">
+            <input type="checkbox" class="mem-check" ${done ? 'checked' : ''} onchange="toggleMem('${it.id}')" />
+            <div style="flex:1;min-width:0;">
+              <div class="mem-key">${it.key}</div>
+              <div class="mem-val prose">${it.val}</div>
+            </div>
+          </label>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+function updateCounts() {
+  const songIds = DATA.songMemory.flatMap(g => g.items.map(i => i.id));
+  const mqIds = DATA.mingQingMemory.flatMap(g => g.items.map(i => i.id));
+  const sDone = songIds.filter(id => state.checkedMem.includes(id)).length;
+  const mDone = mqIds.filter(id => state.checkedMem.includes(id)).length;
+  const total = songIds.length + mqIds.length;
+  const done = sDone + mDone;
+  document.getElementById('cnt-song').textContent = `${sDone}/${songIds.length}`;
+  document.getElementById('cnt-mq').textContent = `${mDone}/${mqIds.length}`;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('mem-pct').textContent = pct + '%';
+  document.getElementById('mem-bar').style.transform = `scaleX(${(done / total).toFixed(3)})`;
+}
+
+// Quotes
+function renderQuotes() {
+  document.getElementById('quotes-list').innerHTML = DATA.quotes.map(q => `
+    <div class="quote-card prose">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="meta" style="color:var(--accent);font-weight:500;">${q.era}</span>
+        <span class="meta"><b>${q.src}</b></span>
+      </div>
+      <div class="quote-text">「${q.quote}」</div>
+      <div style="font-size:13px;color:var(--text-2);">使用時機：${q.use}</div>
+    </div>
+  `).join('');
+}
+
+loadState();
+renderEvolution();
+renderPredictions();
+renderMemoryList('song-list', DATA.songMemory);
+renderMemoryList('mq-list', DATA.mingQingMemory);
+renderQuotes();
+updateCounts();
+</script>
+</body>
+</html>
